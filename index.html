@@ -766,6 +766,17 @@
   .income-stat .value{font-family:var(--slab); font-weight:800; font-size:20px; color:var(--bone); letter-spacing:-0.01em;}
   .income-stat .caption{font-family:var(--slab); font-size:11px; color:var(--bone-dim); margin-top:3px;}
   .income-note{font-family:var(--slab); font-size:11.5px; color:var(--bone-dim); flex-basis:100%; margin-top:2px;}
+  .portfolio-health{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px;}
+  .health-card{min-width:0; background:var(--panel); border:1px solid var(--edge); border-radius:12px; padding:12px;}
+  .health-card-label{color:var(--bone-dim); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:7px;}
+  .health-card-value{font-family:var(--mono); color:var(--bone); font-size:15px; font-weight:700; overflow-wrap:anywhere;}
+  .health-card-value.up{color:var(--up);} .health-card-value.down{color:var(--down);} .health-card-value.warn{color:var(--gold-dim);}
+  .allocation-panel{grid-column:1 / -1; background:var(--panel); border:1px solid var(--edge); border-radius:12px; padding:12px;}
+  .allocation-bar{display:flex; width:100%; height:8px; overflow:hidden; border-radius:999px; background:var(--panel-2); margin:10px 0 8px;}
+  .allocation-bar span{min-width:2px; height:100%;}
+  .allocation-list{display:flex; flex-wrap:wrap; gap:6px 12px; color:var(--bone-dim); font:11px var(--mono);}
+  .allocation-list b{color:var(--bone);}
+  .allocation-dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px;}
 
   .buy-next-box{margin-bottom:18px;}
   .buy-next-box h3, .bank-box h3{
@@ -1023,8 +1034,23 @@
   .app-view[hidden]{display:none;}
   .view-heading{margin:0 0 16px; font-size:18px; letter-spacing:-0.02em;}
   @media (max-width:600px){
-    .app-nav{gap:4px; margin-bottom:12px; border-radius:12px;}
-    .app-nav button{min-width:auto; padding:9px 12px; font-size:12px;}
+    .app-nav{
+      position:fixed;
+      z-index:900;
+      left:8px;
+      right:8px;
+      bottom:calc(8px + env(safe-area-inset-bottom));
+      margin:0;
+      padding:5px;
+      gap:2px;
+      overflow:hidden;
+      border-radius:14px;
+      box-shadow:0 10px 28px rgba(0,0,0,0.38);
+      backdrop-filter:blur(12px);
+    }
+    .app-nav button{min-width:0; flex:1 1 0; padding:9px 4px; font-size:11px;}
+    .wrap{padding-bottom:84px;}
+    .portfolio-health{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
   }
   label,.help .help-body,.card-details summary,.add-lot-body,.add-lot-toggle summary,
   .benefit-line,.position-line,.range-line,.suggestion-line,.lot-row,.field-warning,
@@ -1354,6 +1380,7 @@
   <div class="app-view" id="portfolioView" role="tabpanel" aria-labelledby="portfolioTab" hidden>
   <section>
     <h2 class="view-heading">Portfolio &amp; bank</h2>
+    <div id="portfolioHealth" class="portfolio-health"></div>
     <div id="signalsBox" class="signals-box"></div>
     <div id="incomeSummaryBox" class="income-box"></div>
     <div id="buyNextBox" class="buy-next-box"></div>
@@ -1551,6 +1578,7 @@
   const comparePicker = $('comparePicker');
   const compareChart = $('compareChart');
   const portfolioSummary = $('portfolioSummary');
+  const portfolioHealth = $('portfolioHealth');
   const signalsBox = $('signalsBox');
   const incomeSummaryBox = $('incomeSummaryBox');
   const buyNextBox = $('buyNextBox');
@@ -2622,6 +2650,7 @@
     lastCheckTime = null;
     stockList.innerHTML = '<div class="empty">Connect your API key above to load the stock list.</div>';
     portfolioSummary.textContent = '';
+    portfolioHealth.innerHTML = '';
     signalsBox.innerHTML = '';
     incomeSummaryBox.innerHTML = '';
     buyNextBox.innerHTML = '';
@@ -3555,6 +3584,7 @@
     const held = Object.entries(watches).filter(([id, w]) => w.owned > 0);
     if(!held.length){
       portfolioSummary.textContent = '';
+      portfolioHealth.innerHTML = '';
       return;
     }
     const total = held.reduce((sum, [id, w]) => {
@@ -3572,6 +3602,60 @@
       plText = ` · ${sign}$${fmtMoney(totalPL)} unrealized ${totalPL >= 0 ? 'profit' : 'loss'} on ${withCostBasis.length} priced stock${withCostBasis.length > 1 ? 's' : ''}`;
     }
     portfolioSummary.textContent = `Portfolio: ${held.length} stock${held.length > 1 ? 's' : ''} held, worth $${fmtMoney(total)} at current prices${plText}.`;
+
+    const ranked = held.map(([id, w]) => {
+      const price = stocksCache[id] ? Number(stocksCache[id].price) : 0;
+      return { id, w, value: w.owned * price };
+    }).filter(item => item.value > 0).sort((a, b) => b.value - a.value);
+    const top = ranked[0];
+    const largestShare = total > 0 && top ? (top.value / total) * 100 : 0;
+    const riskLabel = largestShare >= 40 ? 'High concentration' : largestShare >= 25 ? 'Moderate concentration' : 'Well diversified';
+    const riskClass = largestShare >= 40 ? 'down' : largestShare >= 25 ? 'warn' : 'up';
+
+    let totalCost = 0;
+    let pricedCostCount = 0;
+    held.forEach(([id, w]) => {
+      if(w.avgBuyPrice > 0){
+        totalCost += w.avgBuyPrice * w.owned;
+        pricedCostCount++;
+      }
+    });
+    const annualIncome = ranked.reduce((sum, item) => {
+      const stock = stocksCache[item.id];
+      return sum + (dailyIncomeFor(stock, item.w) * 365);
+    }, 0);
+    const estimatedYield = total > 0 ? (annualIncome / total) * 100 : 0;
+    const largestStock = top ? stocksCache[top.id] : null;
+    const largestName = largestStock ? (largestStock.acronym || largestStock.name || '—') : '—';
+
+    let totalPL = 0;
+    held.forEach(([id, w]) => {
+      if(w.avgBuyPrice > 0){
+        const price = stocksCache[id] ? Number(stocksCache[id].price) : 0;
+        totalPL += (price - w.avgBuyPrice) * w.owned;
+      }
+    });
+
+    const palette = ['#4f8ef7','#3ecf8e','#f0576b','#f0b44f','#9b7ede'];
+    const allocationRows = ranked.slice(0, 5).map((item, index) => {
+      const stock = stocksCache[item.id];
+      const name = stock ? (stock.acronym || stock.name) : largestName;
+      const share = total > 0 ? (item.value / total) * 100 : 0;
+      return { name, share, color: palette[index % palette.length] };
+    });
+    const shownShare = allocationRows.reduce((sum, row) => sum + row.share, 0);
+    if(ranked.length > 5) allocationRows.push({ name: 'Other', share: Math.max(0, 100 - shownShare), color: '#727b8e' });
+
+    portfolioHealth.innerHTML = `
+      <div class="health-card"><div class="health-card-label">Unrealized P&amp;L</div><div class="health-card-value ${totalPL > 0 ? 'up' : totalPL < 0 ? 'down' : ''}">${pricedCostCount ? (totalPL >= 0 ? '+' : '') + '$' + fmtMoney(totalPL) : '—'}</div></div>
+      <div class="health-card"><div class="health-card-label">Est. annual yield</div><div class="health-card-value">${annualIncome > 0 ? estimatedYield.toFixed(2) + '%' : '—'}</div></div>
+      <div class="health-card"><div class="health-card-label">Largest holding</div><div class="health-card-value">${largestShare.toFixed(1)}% ${largestName}</div></div>
+      <div class="health-card"><div class="health-card-label">Diversification</div><div class="health-card-value ${riskClass}">${riskLabel}</div></div>
+      <div class="allocation-panel">
+        <div class="health-card-label">Portfolio allocation</div>
+        <div class="allocation-bar">${allocationRows.map(row => `<span style="width:${row.share}%;background:${row.color}" title="${row.name}: ${row.share.toFixed(1)}%"></span>`).join('')}</div>
+        <div class="allocation-list">${allocationRows.map(row => `<span><i class="allocation-dot" style="background:${row.color}"></i><b>${row.name}</b> ${row.share.toFixed(1)}%</span>`).join('')}</div>
+      </div>`;
   }
 
   function renderSignalsSummary(signals){
@@ -3668,6 +3752,28 @@
       showAppView(next.dataset.appView);
     });
   });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  document.addEventListener('touchstart', event => {
+    if(event.touches.length !== 1) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', event => {
+    if(!event.changedTouches.length) return;
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    const deltaY = event.changedTouches[0].clientY - touchStartY;
+    if(Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+    if(event.target.closest('input, select, textarea, button, a, table')) return;
+    const activeIndex = appTabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    if(activeIndex < 0) return;
+    const nextIndex = Math.max(0, Math.min(appTabs.length - 1, activeIndex + (deltaX < 0 ? 1 : -1)));
+    if(nextIndex !== activeIndex){
+      showAppView(appTabs[nextIndex].dataset.appView);
+    }
+  }, { passive: true });
+
   const getStartedBtn = $('getStartedBtn');
   try{
     getStartedBtn.hidden = localStorage.getItem(STORE_TOUR_COMPLETED) === '1';
