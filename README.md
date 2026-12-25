@@ -34,6 +34,8 @@ Keep `.env.production` and all API and push secrets private; never commit them. 
 
 The app can optionally use a shared Firebase pool for anonymous stock price history and fetch historical prices from Tornsy when requested. Read [Docs & Terms](docs.html) for details about data handling, API-key usage, limitations, and the terms of use.
 
+The Benefits tab also projects active stock dividends from your holdings, benefit frequency, last-collected date, and payout amount. It lists passive stock buffs when enough currently held shares have dated purchase records at least seven days old. These are date-based estimates from local holdings data, not direct confirmations from Torn. Marking a payout collected updates the local schedule; it does not make in-game changes.
+
 ## License
 
 Licensed under the GNU General Public License, version 3 only. See [COPYING](COPYING).

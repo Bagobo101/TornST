@@ -1033,6 +1033,132 @@
   }
   .app-view[hidden]{display:none;}
   .view-heading{margin:0 0 16px; font-size:18px; letter-spacing:-0.02em;}
+  .benefit-calendar-toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .benefit-calendar-title{font-family:var(--slab); font-size:16px; font-weight:800;}
+  .benefit-calendar-actions{display:flex; gap:6px;}
+  .benefit-calendar-summary{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .benefit-calendar-stat{
+    min-width:0;
+    background:var(--panel);
+    border:1px solid var(--edge);
+    border-radius:12px;
+    padding:12px;
+  }
+  .benefit-calendar-stat .label{
+    color:var(--bone-dim);
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .benefit-calendar-stat .value{
+    margin-top:6px;
+    color:var(--bone);
+    font-family:var(--mono);
+    font-size:16px;
+    font-weight:700;
+  }
+  .benefit-calendar-grid{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    border-top:1px solid var(--edge);
+    border-left:1px solid var(--edge);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .benefit-calendar-weekday{
+    padding:7px 4px;
+    text-align:center;
+    color:var(--bone-dim);
+    background:var(--panel);
+    border-right:1px solid var(--edge);
+    border-bottom:1px solid var(--edge);
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+  }
+  .benefit-calendar-day{
+    min-height:92px;
+    padding:7px;
+    background:var(--panel);
+    border-right:1px solid var(--edge);
+    border-bottom:1px solid var(--edge);
+  }
+  .benefit-calendar-day.outside{background:var(--panel-2); opacity:0.55;}
+  .benefit-calendar-day.today{box-shadow:inset 0 0 0 2px var(--gold-dim);}
+  .benefit-calendar-day-number{font-family:var(--mono); font-size:11px; color:var(--bone-dim);}
+  .benefit-calendar-event{
+    display:block;
+    margin-top:5px;
+    padding:5px 6px;
+    border-left:3px solid var(--up);
+    border-radius:5px;
+    background:var(--panel-2);
+    color:var(--bone);
+    font-size:10.5px;
+    line-height:1.25;
+  }
+  .benefit-calendar-event.ready{border-left-color:var(--down);}
+  .benefit-calendar-event.guessed{border-left-color:var(--gold-dim);}
+  .benefit-calendar-event span{display:block; color:var(--bone-dim); margin-top:2px;}
+  .benefit-upcoming{
+    display:grid;
+    gap:8px;
+    margin-top:14px;
+  }
+  .benefit-upcoming-row{
+    display:grid;
+    grid-template-columns:minmax(100px,1fr) auto auto;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    background:var(--panel);
+    border:1px solid var(--edge);
+    border-radius:12px;
+  }
+  .benefit-upcoming-name{font-weight:700;}
+  .benefit-upcoming-name .acr{color:var(--bone-dim); font-family:var(--mono); font-size:11px;}
+  .benefit-upcoming-date{color:var(--bone-dim); font-family:var(--mono); font-size:11.5px;}
+  .benefit-upcoming-row.ready .benefit-upcoming-date{color:var(--down);}
+  .benefit-upcoming-row button{white-space:nowrap;}
+  .passive-benefit-section{margin-top:18px;}
+  .passive-benefit-section h3{margin:0 0 10px; font-size:14px;}
+  .passive-benefit-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px;}
+  .passive-benefit-card{
+    min-width:0;
+    background:var(--panel);
+    border:1px solid var(--up);
+    border-radius:12px;
+    padding:12px;
+  }
+  .passive-benefit-card .status{color:var(--up); font-size:10px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;}
+  .passive-benefit-card .name{margin-top:5px; font-weight:700;}
+  .passive-benefit-card .description{margin-top:4px; color:var(--bone-dim); font-size:12px; line-height:1.45;}
+  .passive-benefit-card .detail{margin-top:7px; color:var(--bone-dim); font-family:var(--mono); font-size:10.5px;}
+  @media (max-width:600px){
+    .benefit-calendar-summary{grid-template-columns:1fr 1fr;}
+    .benefit-calendar-summary .benefit-calendar-stat:last-child{grid-column:1/-1;}
+    .benefit-calendar-day{min-height:72px; padding:5px 3px;}
+    .benefit-calendar-event{font-size:9px; padding:4px;}
+    .benefit-calendar-event span{display:none;}
+    .benefit-upcoming-row{grid-template-columns:1fr auto;}
+  }
+  @media (max-width:420px){
+    .benefit-calendar-toolbar{align-items:flex-start;}
+    .benefit-calendar-actions button{width:34px; padding:7px 0;}
+    .benefit-upcoming-row{grid-template-columns:1fr; gap:7px;}
+  }
   @media (max-width:600px){
     .app-nav{
       position:fixed;
@@ -1122,12 +1248,328 @@
     .graph-dialog-actions{align-items:flex-start; flex-direction:column;}
     .spark-actions{align-items:flex-start; flex-direction:column;}
   }
+
+  /* Night-market dashboard refresh */
+  body{
+    background:
+      radial-gradient(ellipse at 50% -18%, rgba(79,142,247,0.12), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  .top-bar{
+    border-bottom-color:rgba(123,167,240,0.16);
+    box-shadow:0 8px 26px rgba(0,0,0,0.12);
+  }
+  .top-bar-brand{display:flex; align-items:center; gap:9px;}
+  .brand-mark{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:27px;
+    height:27px;
+    border:1px solid rgba(123,167,240,0.45);
+    border-radius:9px;
+    background:linear-gradient(145deg, rgba(79,142,247,0.24), rgba(79,142,247,0.04));
+    color:var(--gold-dim);
+    font:800 13px var(--mono);
+  }
+  .tape-outer{
+    background:linear-gradient(90deg, #0d1420, #101724 52%, #0d1420);
+    border-bottom:1px solid rgba(123,167,240,0.27);
+  }
+  .tape-outer::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(90deg, var(--bg), transparent 9%, transparent 91%, var(--bg));
+    opacity:0.72;
+  }
+  .wrap{max-width:1180px;}
+  header.title-block{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(190px,0.48fr);
+    align-items:center;
+    gap:26px;
+    min-height:225px;
+    margin:20px 0 18px;
+    padding:30px 34px;
+    border-color:rgba(123,167,240,0.2);
+    border-radius:24px;
+    background:
+      radial-gradient(ellipse at 82% 18%, rgba(79,142,247,0.2), transparent 43%),
+      linear-gradient(120deg, color-mix(in srgb, var(--panel) 94%, transparent), color-mix(in srgb, var(--panel) 78%, var(--gold)));
+    box-shadow:0 22px 55px rgba(0,0,0,0.2), inset 0 1px rgba(255,255,255,0.035);
+  }
+  .hero-copy{position:relative; z-index:1;}
+  .hero-kicker{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:12px;
+    color:var(--gold-dim);
+    font:600 10px var(--mono);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  .hero-kicker-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--up);
+    box-shadow:0 0 12px rgba(62,207,142,0.7);
+  }
+  .hero-readonly{
+    margin-left:4px;
+    padding:4px 7px;
+    border:1px solid var(--edge);
+    border-radius:999px;
+    color:var(--bone-dim);
+    letter-spacing:0.04em;
+  }
+  header.title-block h1{margin-bottom:9px;}
+  header.title-block p{max-width:58ch; line-height:1.6;}
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:17px;
+  }
+  .hero-meta span{
+    padding:6px 9px;
+    border:1px solid rgba(123,167,240,0.18);
+    border-radius:8px;
+    background:rgba(7,12,20,0.2);
+    color:var(--bone-dim);
+    font:10px var(--mono);
+    letter-spacing:0.04em;
+  }
+  .hero-art{
+    position:relative;
+    min-width:0;
+    height:154px;
+    overflow:hidden;
+    border:1px solid rgba(123,167,240,0.18);
+    border-radius:16px;
+    background:linear-gradient(145deg, rgba(7,12,20,0.2), rgba(7,12,20,0.48));
+  }
+  .hero-art::before,.hero-art::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .hero-art::before{
+    background:linear-gradient(rgba(139,147,167,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,147,167,0.08) 1px, transparent 1px);
+    background-size:28px 28px;
+    mask-image:linear-gradient(180deg, #000 10%, transparent 100%);
+  }
+  .hero-art::after{
+    background:linear-gradient(0deg, rgba(13,18,29,0.86), transparent 62%);
+  }
+  .hero-art svg{position:absolute; inset:12px 10px 24px; width:calc(100% - 20px); height:calc(100% - 36px);}
+  .hero-chart-fill{fill:rgba(62,207,142,0.1);}
+  .hero-chart-line{fill:none; stroke:#66e3aa; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;}
+  .hero-chart-dot{fill:#b4ffd8; stroke:#18372e; stroke-width:3;}
+  .hero-art-label{
+    position:absolute;
+    z-index:1;
+    right:11px;
+    bottom:10px;
+    left:11px;
+    display:flex;
+    justify-content:space-between;
+    color:var(--bone-dim);
+    font:9px var(--mono);
+    letter-spacing:0.08em;
+  }
+  .app-nav{
+    padding:5px;
+    gap:5px;
+    border-color:rgba(123,167,240,0.18);
+    background:color-mix(in srgb, var(--panel) 92%, transparent);
+    box-shadow:0 10px 28px rgba(0,0,0,0.11);
+  }
+  .app-nav button{
+    min-height:42px;
+    border-radius:11px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .app-nav button[aria-selected="true"]{
+    background:linear-gradient(135deg, rgba(79,142,247,0.16), rgba(79,142,247,0.05));
+    border-color:rgba(123,167,240,0.22);
+    box-shadow:inset 0 -2px var(--gold), inset 0 1px rgba(255,255,255,0.035);
+  }
+  section{
+    border-color:rgba(123,167,240,0.15);
+    background:color-mix(in srgb, var(--panel) 94%, transparent);
+    box-shadow:0 16px 42px rgba(0,0,0,0.13), inset 0 1px rgba(255,255,255,0.025);
+  }
+  section h2{display:flex; align-items:center; gap:8px;}
+  .stock-card{
+    position:relative;
+    padding:16px 20px;
+    overflow:hidden;
+    border-radius:16px;
+    border-color:rgba(139,147,167,0.16);
+    background:linear-gradient(120deg, color-mix(in srgb, var(--panel) 94%, transparent), color-mix(in srgb, var(--panel) 91%, var(--gold)));
+  }
+  .stock-card::before{
+    content:'';
+    position:absolute;
+    inset:0 auto 0 0;
+    width:2px;
+    background:linear-gradient(180deg, transparent, rgba(123,167,240,0.55), transparent);
+    opacity:0;
+    transition:opacity 0.18s ease;
+  }
+  .stock-card:hover::before,.stock-card.checked::before{opacity:1;}
+  .stock-card.checked{
+    border-color:rgba(123,167,240,0.4);
+    background:linear-gradient(120deg, color-mix(in srgb, var(--panel) 91%, var(--gold)), color-mix(in srgb, var(--panel) 82%, var(--gold)));
+    box-shadow:0 0 0 1px rgba(79,142,247,0.08), 0 12px 28px rgba(0,0,0,0.14);
+  }
+  .stock-card-head-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(240px,0.9fr);
+    align-items:center;
+    gap:10px 20px;
+  }
+  .stock-card-head-grid .stock-top{min-width:0;}
+  .stock-card-chart{
+    min-width:0;
+    padding-left:16px;
+    border-left:1px solid rgba(139,147,167,0.16);
+  }
+  .stock-card-chart .spark-wrap{margin-top:0;}
+  .stock-card-chart .spark{height:44px; cursor:zoom-in;}
+  .stock-card-chart .spark:focus-visible{outline:2px solid var(--gold-dim); outline-offset:3px; border-radius:4px;}
+  .stock-card-chart .spark-meta{font-size:9px; gap:5px;}
+  .stock-card-chart .spark-meta span:nth-child(2){text-align:center;}
+  .stock-card-chart .spark-actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:6px;
+  }
+  .stock-card-chart .spark-latest{min-width:0; overflow-wrap:anywhere; font-size:9px;}
+  .stock-card-chart .spark-expand-btn{padding:5px 8px; font-size:10px;}
+  .stock-card-chart .spark-empty{min-height:76px; display:flex; align-items:center;}
+  .stock-card .range-line,.stock-card .benefit-line{
+    padding:8px 10px;
+    border-radius:8px;
+    background:rgba(7,12,20,0.16);
+  }
+  .stock-card .range-line{line-height:1.75;}
+  .stock-card .benefit-line{padding-top:5px; padding-bottom:5px; background:transparent;}
+  .stock-card .position-line{padding-left:12px;}
+  .stock-top .acr{
+    display:inline-block;
+    padding:3px 6px;
+    border:1px solid rgba(123,167,240,0.17);
+    border-radius:6px;
+    background:rgba(79,142,247,0.07);
+  }
+  .stock-top .price{
+    padding:7px 10px;
+    border:1px solid rgba(139,147,167,0.14);
+    border-radius:9px;
+    background:rgba(7,12,20,0.22);
+    font-size:15px;
+  }
+  .stock-top input[type=checkbox]{
+    appearance:none;
+    display:grid;
+    place-items:center;
+    width:19px;
+    height:19px;
+    margin:0;
+    padding:0;
+    border:1px solid var(--bone-dim);
+    border-radius:6px;
+    background:var(--panel-2);
+    transition:background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .stock-top input[type=checkbox]:checked{
+    border-color:var(--gold);
+    background:var(--gold);
+    box-shadow:0 0 0 3px rgba(79,142,247,0.14);
+  }
+  .stock-top input[type=checkbox]:checked::after{
+    content:'';
+    display:block;
+    width:5px;
+    height:9px;
+    margin:0;
+    border:solid #fff;
+    border-width:0 2px 2px 0;
+    transform:translate(1px,-1px) rotate(45deg);
+  }
+  .stock-card .spark-wrap{margin-top:11px;}
+  .stock-card .card-details{
+    margin-top:13px;
+    padding-top:13px;
+    border-color:rgba(139,147,167,0.16);
+  }
+  button.primary{box-shadow:0 5px 16px rgba(79,142,247,0.2);}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.help summary:focus-visible{
+    outline-offset:3px;
+    border-radius:8px;
+  }
+  :root[data-theme="light"] body{
+    background:
+      radial-gradient(ellipse at 50% -18%, rgba(47,111,224,0.09), transparent 55%),
+      var(--bg);
+  }
+  :root[data-theme="light"] .hero-art{background:linear-gradient(145deg, rgba(255,255,255,0.56), rgba(238,241,246,0.8));}
+  :root[data-theme="light"] .hero-art::before{background-image:linear-gradient(rgba(91,100,120,0.09) 1px, transparent 1px),linear-gradient(90deg, rgba(91,100,120,0.09) 1px, transparent 1px);}
+  :root[data-theme="light"] .hero-art::after{background:linear-gradient(0deg, rgba(238,241,246,0.9), transparent 65%);}
+  :root[data-theme="light"] .hero-chart-line{stroke:#178a60;}
+  :root[data-theme="light"] .hero-chart-dot{fill:#0f744c; stroke:#e7f7ef;}
+  :root[data-theme="light"] .hero-meta span{background:rgba(255,255,255,0.44);}
+  :root[data-theme="light"] .stock-top .price{background:rgba(255,255,255,0.45);}
+  :root[data-theme="light"] .stock-card .range-line{background:rgba(255,255,255,0.42);}
+  @media (max-width:720px){
+    .stock-card-head-grid{grid-template-columns:minmax(0,1fr); gap:8px;}
+    .stock-card-chart{padding:9px 0 0; border-top:1px solid rgba(139,147,167,0.16); border-left:0;}
+    .stock-card-chart .spark{height:38px;}
+    .stock-card-chart .spark-actions{grid-template-columns:minmax(0,1fr) auto;}
+    .stock-card-chart .spark-latest{font-size:10px;}
+    .stock-card-chart .spark-expand-btn{font-size:11px;}
+  }
+  @media (max-width:700px){
+    header.title-block{grid-template-columns:minmax(0,1fr) 150px; gap:12px; padding:24px 20px;}
+    .hero-art{height:132px;}
+    .hero-meta{margin-top:13px;}
+  }
+  @media (max-width:520px){
+    header.title-block{display:block; min-height:0; padding:21px 17px;}
+    .hero-art{display:none;}
+    .hero-kicker{font-size:9px; gap:6px; letter-spacing:0.08em;}
+    .hero-readonly{font-size:8px;}
+    .hero-meta span{font-size:9px; padding:5px 7px;}
+    .stock-card{padding:14px 13px;}
+    .stock-top{gap:9px;}
+    .stock-top .price{font-size:14px;}
+  }
+  @media (max-width:420px){
+    .top-bar{padding-right:7px; padding-left:7px;}
+    .top-bar-brand{gap:6px; font-size:11px;}
+    .brand-mark{width:24px; height:24px;}
+    .top-bar-actions{gap:3px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stock-card,.stock-card::before,.stock-top input[type=checkbox]{transition:none;}
+    .stock-card:hover{transform:none;}
+  }
 </style>
 </head>
 <body>
 
 <div class="top-bar">
-  <div class="top-bar-brand">Torn Stock Alerts</div>
+  <div class="top-bar-brand"><span class="brand-mark" aria-hidden="true">T</span>Torn Stock Alerts</div>
   <div class="top-bar-actions">
     <button type="button" class="ghost" id="getStartedBtn">Get started</button>
     <a href="docs.html" class="icon-only-btn" id="docsMenuBtn" aria-label="Docs & Terms" title="Docs & Terms"><span class="icon-slot" data-icon="docs"></span></a>
@@ -1312,15 +1754,32 @@
 
 <div class="wrap">
   <header class="title-block">
-    <h1>Torn Stock Alerts</h1>
-    <p>Watch any Torn stock and get a notification the moment it crosses a price you set — either direction. Keep this tab open; it checks prices in the background.</p>
-    <p id="welcomeMsg" class="welcome-msg" style="display:none;"></p>
-    <button class="ghost" id="installBtn" style="margin-top:14px; display:none;">Install as app</button>
+    <div class="hero-copy">
+      <div class="hero-kicker"><span class="hero-kicker-dot"></span>TORN MARKET COMPANION<span class="hero-readonly">READ-ONLY</span></div>
+      <h1>Torn Stock Alerts</h1>
+      <p>Keep an eye on prices, plan around your holdings, and catch benefit payouts—without ever trading in-game.</p>
+      <div class="hero-meta" aria-label="App capabilities">
+        <span>PRICE WATCH</span>
+        <span>PORTFOLIO INSIGHTS</span>
+        <span>BENEFIT TRACKING</span>
+      </div>
+      <p id="welcomeMsg" class="welcome-msg" style="display:none;"></p>
+      <button class="ghost" id="installBtn" style="margin-top:14px; display:none;">Install as app</button>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 130" preserveAspectRatio="none">
+        <path class="hero-chart-fill" d="M0 104 L38 91 L72 98 L108 60 L144 71 L181 43 L216 53 L252 24 L287 39 L322 15 L360 22 L360 130 L0 130 Z"/>
+        <path class="hero-chart-line" d="M0 104 L38 91 L72 98 L108 60 L144 71 L181 43 L216 53 L252 24 L287 39 L322 15 L360 22"/>
+        <circle class="hero-chart-dot" cx="322" cy="15" r="5"/>
+      </svg>
+      <div class="hero-art-label"><span>WATCH · COMPARE · PLAN</span><span>TORN / STOCKS</span></div>
+    </div>
   </header>
 
   <nav class="app-nav" role="tablist" aria-label="App sections">
     <button type="button" role="tab" id="stocksTab" aria-controls="stocksView" aria-selected="true" data-app-view="stocksView">Stocks</button>
     <button type="button" role="tab" id="portfolioTab" aria-controls="portfolioView" aria-selected="false" data-app-view="portfolioView">Portfolio</button>
+    <button type="button" role="tab" id="benefitsTab" aria-controls="benefitsView" aria-selected="false" data-app-view="benefitsView">Benefits</button>
     <button type="button" role="tab" id="compareTab" aria-controls="compareView" aria-selected="false" data-app-view="compareView">Compare</button>
     <button type="button" role="tab" id="backupTab" aria-controls="backupView" aria-selected="false" data-app-view="backupView">Backup</button>
     <button type="button" role="tab" id="alertsTab" aria-controls="alertsView" aria-selected="false" data-app-view="alertsView">Alerts</button>
@@ -1392,6 +1851,13 @@
       </details>
     </div>
     <div id="portfolioSummary" class="status-line" style="margin-bottom:10px;"></div>
+  </section>
+  </div>
+
+  <div class="app-view" id="benefitsView" role="tabpanel" aria-labelledby="benefitsTab" hidden>
+  <section>
+    <h2 class="view-heading"><span class="icon-slot" data-icon="calendarRange"></span>Benefit &amp; dividend calendar</h2>
+    <div id="benefitCalendar"></div>
   </section>
   </div>
 
@@ -1583,6 +2049,7 @@
   const incomeSummaryBox = $('incomeSummaryBox');
   const buyNextBox = $('buyNextBox');
   const bankBoxBody = $('bankBoxBody');
+  const benefitCalendar = $('benefitCalendar');
   const budgetInput = $('budgetInput');
   const pollStatus = $('pollStatus');
   const pollIntervalSel = $('pollInterval');
@@ -1653,6 +2120,7 @@
   let checkTickTimer = null;  // updates the "last checked / next check" line every second
   let extremeEvents = {};     // id -> 'low'|'high', reset each poll: a brand-new record just broken this cycle
   let tickDirection = {};     // id -> 'up'|'down', reset each poll: which way price moved since the previous poll
+  let benefitCalendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 
   function setStatus(el, msg, type){
     el.textContent = msg || '';
@@ -2188,7 +2656,7 @@
       return `<line x1="0" y1="${y}" x2="${svgW}" y2="${y}" style="stroke:${t.color}; stroke-width:1; stroke-dasharray:3,2; opacity:0.65;"/>`;
     }).join('');
 
-    const svg = `<svg class="spark" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
+    const svg = `<svg class="spark" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none" tabindex="0" role="button" aria-label="Open expanded stock graph">
         ${thresholdLines}
         <polyline points="${points}" fill="none" style="stroke:${color}; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round;"/>
         ${markers}
@@ -2262,7 +2730,7 @@
     }).join('');
     const isUp = prices[prices.length - 1] >= prices[0];
     const color = isUp ? 'var(--up)' : 'var(--down)';
-    $('stockGraphChart').innerHTML = `<svg class="graph-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" tabindex="0" role="group" aria-label="Interactive stock price history; use left and right arrow keys to inspect points" data-plot-left="${left}" data-plot-right="${right}" data-plot-top="${top}" data-plot-bottom="${bottom}" data-min="${min}" data-max="${max}">
+    $('stockGraphChart').innerHTML = `<svg class="graph-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" tabindex="0" role="group" aria-label="Interactive stock price history; use left and right arrow keys to inspect points" data-plot-left="${left}" data-plot-right="${right}" data-plot-top="${top}" data-plot-bottom="${bottom}" data-min="${min}" data-max="${max}" data-step-x="${stepX}">
       ${grid}
       <polyline points="${line}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
       ${xLabels}
@@ -2453,7 +2921,13 @@
     const pt = e.target.closest('.spark-point');
     if(pt){
       e.stopPropagation();
-      showSparkTooltip(e.clientX, e.clientY, Number(pt.dataset.t), Number(pt.dataset.p), Number(pt.dataset.pct));
+      const card = pt.closest('.stock-card');
+      if(card){
+        hideSparkTooltip();
+        showExpandedStockGraph(card.dataset.id);
+      }else{
+        showSparkTooltip(e.clientX, e.clientY, Number(pt.dataset.t), Number(pt.dataset.p), Number(pt.dataset.pct));
+      }
     }else if(!e.target.closest('.spark-tooltip')){
       hideSparkTooltip();
     }
@@ -2467,8 +2941,28 @@
   }, { passive: true });
 
   stockList.addEventListener('click', event => {
-    const expandButton = event.target instanceof Element ? event.target.closest('[data-expand-graph]') : null;
-    if(expandButton) showExpandedStockGraph(expandButton.dataset.expandGraph);
+    const target = event.target instanceof Element ? event.target : null;
+    if(!target) return;
+    const expandButton = target.closest('[data-expand-graph]');
+    if(expandButton){
+      showExpandedStockGraph(expandButton.dataset.expandGraph);
+      return;
+    }
+    const spark = target.closest('.stock-card-chart .spark-wrap:not(.spark-empty)');
+    const card = spark && spark.closest('.stock-card');
+    if(card){
+      event.stopPropagation();
+      hideSparkTooltip();
+      showExpandedStockGraph(card.dataset.id);
+    }
+  });
+  stockList.addEventListener('keydown', event => {
+    if((event.key !== 'Enter' && event.key !== ' ') || !(event.target instanceof Element)) return;
+    const spark = event.target.closest('svg.spark[role="button"]');
+    const card = spark && spark.closest('.stock-card');
+    if(!card) return;
+    event.preventDefault();
+    showExpandedStockGraph(card.dataset.id);
   });
   $('closeStockGraphBtn').addEventListener('click', () => $('stockGraphDialog').close());
   $('stockGraphDialog').addEventListener('click', event => {
@@ -3132,12 +3626,19 @@
             benefitLine = `<div class="benefit-line">First increment at ${fmtNum(bbSize)} shares: ${s.benefit.description}${freqText} — <span class="need">${fmtNum(gap)} more shares (${costOf(gap)}) needed</span></div>`;
           }
         }else{
-          // passive: single unlock, activates after holding bbSize shares for 7 days
-          if(have >= bbSize){
-            benefitLine = `<div class="benefit-line"><span class="met">✓ Unlocked</span> (after 7 days holding): ${s.benefit.description}</div>`;
+          const passiveInfo = w ? passiveBenefitAcquisitionInfo(s, w) : null;
+          if(passiveInfo && passiveInfo.acquired){
+            benefitLine = `<div class="benefit-line"><span class="met">✓ Passive benefit active</span>: ${s.benefit.description}</div>`;
+          }else if(have >= bbSize && passiveInfo && passiveInfo.unlockDate){
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const daysLeft = Math.max(0, Math.ceil((passiveInfo.unlockDate - today) / 86400000));
+            benefitLine = `<div class="benefit-line">Passive benefit unlocks in ${daysLeft} day${daysLeft === 1 ? '' : 's'}: ${s.benefit.description}</div>`;
+          }else if(have >= bbSize){
+            benefitLine = `<div class="benefit-line">Add purchase dates to confirm when the passive benefit is acquired: ${s.benefit.description}</div>`;
           }else{
             const gap = bbSize - have;
-            benefitLine = `<div class="benefit-line">Unlocks at ${fmtNum(bbSize)} shares, held 7 days: ${s.benefit.description} — <span class="need">${fmtNum(gap)} more shares (${costOf(gap)}) needed</span></div>`;
+            benefitLine = `<div class="benefit-line">Passive benefit requires ${fmtNum(bbSize)} shares held for 7 days: ${s.benefit.description} — <span class="need">${fmtNum(gap)} more shares (${costOf(gap)}) needed</span></div>`;
           }
         }
       }
@@ -3248,14 +3749,16 @@
 
       return `
         <div class="stock-card ${checked ? 'checked' : ''}" data-id="${s.id}">
-          <div class="stock-top">
-            <input type="checkbox" class="watch-toggle" data-id="${s.id}" ${checked ? 'checked' : ''}>
-            <div class="stock-id-block">
-              <span class="name">${s.name}</span><span class="acr">${s.acronym}</span> ${change24hHtml}
+          <div class="stock-card-head-grid">
+            <div class="stock-top">
+              <input type="checkbox" class="watch-toggle" data-id="${s.id}" ${checked ? 'checked' : ''}>
+              <div class="stock-id-block">
+                <span class="name">${s.name}</span><span class="acr">${s.acronym}</span> ${change24hHtml}
+              </div>
+              <div class="price">$${Number(s.price).toFixed(2)}${tickDirection[s.id] === 'up' ? ' <span class="tick-arrow up">↑</span>' : tickDirection[s.id] === 'down' ? ' <span class="tick-arrow down">↓</span>' : ''}</div>
             </div>
-            <div class="price">$${Number(s.price).toFixed(2)}${tickDirection[s.id] === 'up' ? ' <span class="tick-arrow up">↑</span>' : tickDirection[s.id] === 'down' ? ' <span class="tick-arrow down">↓</span>' : ''}</div>
+            <div class="stock-card-chart">${sparkBlock}</div>
           </div>
-          ${sparkBlock}
           ${rangeLine}
           ${lastVisitLine}
           ${positionLine}
@@ -3576,6 +4079,7 @@
     renderIncomeSummary();
     renderBuyNextRanking();
     renderBankBox();
+    renderBenefitCalendar();
     maybeShowTornsyPrompt();
     updateTabTitle();
   }
@@ -3735,6 +4239,7 @@
       tab.setAttribute('aria-selected', selected ? 'true' : 'false');
       tab.tabIndex = selected ? 0 : -1;
     });
+    if(viewId === 'benefitsView') renderBenefitCalendar();
     if(!tourPanel.hidden) positionTourPanel();
   }
   appTabs.forEach((tab, index) => {
@@ -3793,6 +4298,12 @@
       target: '#stockSectionTitle',
       title: 'Choose stocks and set alerts',
       description: 'Check the stocks you want to watch, then set a price threshold or percentage move to choose when you want an alert.'
+    },
+    {
+      target: '#benefitsTab',
+      title: 'Track benefit payouts',
+      description: 'Open Benefits to see upcoming active dividends, ready-now payouts, monthly projections, and mark payouts collected after claiming them in-game.',
+      view: 'benefitsView'
     },
     {
       target: '#backupSectionTitle',
@@ -3956,6 +4467,306 @@
     const info = activeBenefitInfo(s, w);
     if(!info || !info.increment || !info.freqDays || !info.payoutPerIncrement) return 0;
     return (info.payoutPerIncrement * info.increment) / info.freqDays;
+  }
+
+  function parseLocalDateKey(value){
+    if(!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    if(Number.isNaN(date.getTime()) || date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
+    return date;
+  }
+
+  function toLocalDateKey(date){
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function passiveBenefitAcquisitionInfo(s, w){
+    if(!s || !s.benefit || s.benefit.type !== 'passive' || !s.benefit.requirement || !w) return null;
+    const requirement = Number(s.benefit.requirement);
+    if(!Number.isFinite(requirement) || requirement <= 0) return null;
+    if((Number(w.owned) || 0) < requirement){
+      return { requirement, qualifyingShares: 0, unlockDate: null, acquired: false };
+    }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const lots = lotsOf(w)
+      .map(lot => ({ shares: Number(lot.shares) || 0, date: parseLocalDateKey(lot.date) }))
+      .filter(lot => lot.shares > 0 && lot.date)
+      .map(lot => {
+        const unlockDate = new Date(lot.date);
+        unlockDate.setDate(unlockDate.getDate() + 7);
+        unlockDate.setHours(0, 0, 0, 0);
+        return { shares: lot.shares, unlockDate };
+      })
+      .sort((a, b) => a.unlockDate - b.unlockDate);
+    let sharesByUnlockDate = 0;
+    let unlockDate = null;
+    let qualifyingShares = 0;
+    for(const lot of lots){
+      sharesByUnlockDate += lot.shares;
+      if(lot.unlockDate <= today) qualifyingShares += lot.shares;
+      if(sharesByUnlockDate >= requirement){
+        unlockDate = lot.unlockDate;
+        break;
+      }
+    }
+    return {
+      requirement,
+      qualifyingShares,
+      unlockDate,
+      acquired: unlockDate !== null && unlockDate <= today
+    };
+  }
+
+  function acquiredPassiveBenefits(){
+    return Object.entries(watches).reduce((benefits, [id, watch]) => {
+      const stock = stocksCache[id];
+      if(!watch.owned || !stock || !stock.benefit || stock.benefit.type !== 'passive') return benefits;
+      const acquisition = passiveBenefitAcquisitionInfo(stock, watch);
+      if(acquisition && acquisition.acquired) benefits.push({ stock, watch, acquisition });
+      return benefits;
+    }, []);
+  }
+
+  function renderAcquiredPassiveBenefits(benefits){
+    const content = benefits.length
+      ? `<div class="passive-benefit-list">${benefits.map(({ stock, watch, acquisition }) => `
+          <div class="passive-benefit-card">
+            <div class="status">Acquired · passive buff</div>
+            <div class="name">${stock.name} <span class="acr">${stock.acronym}</span></div>
+            <div class="description">${stock.benefit.description || 'Passive stock benefit'}</div>
+            <div class="detail">${fmtNum(watch.owned)} held · ${fmtNum(acquisition.requirement)} required</div>
+          </div>`).join('')}</div>`
+      : `<div class="empty">No acquired passive buffs detected. The app lists a passive benefit after enough dated shares have been held for seven days. Sync holdings or enter your shares and buy dates to confirm it.</div>`;
+    return `<div class="passive-benefit-section"><h3>Acquired passive buffs</h3>${content}</div>`;
+  }
+
+  function benefitCalendarItems(){
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const items = [];
+    Object.entries(watches).forEach(([id, w]) => {
+      if(!w.owned) return;
+      const s = stocksCache[id];
+      const info = s ? activeBenefitInfo(s, w) : null;
+      if(!info || !info.freqDays) return;
+      const payout = info.payoutPerIncrement ? info.payoutPerIncrement * info.increment : 0;
+      if(!info.increment){
+        items.push({
+          id,
+          stock: s,
+          watch: w,
+          info,
+          payout,
+          nextTime: null,
+          ready: false,
+          missingCollection: true
+        });
+        return;
+      }
+      if(!w.lastCollected){
+        items.push({
+          id,
+          stock: s,
+          watch: w,
+          info,
+          payout,
+          nextTime: null,
+          ready: false,
+          missingCollection: true
+        });
+        return;
+      }
+      const collected = parseLocalDateKey(w.lastCollected);
+      if(!collected) return;
+      const nextTime = new Date(collected);
+      nextTime.setDate(nextTime.getDate() + info.freqDays);
+      nextTime.setHours(0, 0, 0, 0);
+      items.push({
+        id,
+        stock: s,
+        watch: w,
+        info,
+        payout,
+        nextTime,
+        ready: nextTime <= now,
+        missingCollection: false
+      });
+    });
+    return items.sort((a, b) => {
+      if(a.ready !== b.ready) return a.ready ? -1 : 1;
+      if(!a.nextTime) return b.nextTime ? 1 : 0;
+      if(!b.nextTime) return -1;
+      return a.nextTime - b.nextTime;
+    });
+  }
+
+  function renderBenefitCalendar(){
+    if(!benefitCalendar) return;
+    const items = benefitCalendarItems();
+    const passiveBenefits = acquiredPassiveBenefits();
+    if(!Object.keys(watches).some(id => watches[id] && watches[id].owned)){
+      benefitCalendar.innerHTML = `
+        <div class="empty">Add holdings and payout data to stock cards to start the benefit calendar.</div>`;
+      return;
+    }
+    if(!items.length){
+      benefitCalendar.innerHTML = `
+        <div class="empty">No active dividend benefits found for the stocks you hold.</div>
+        ${renderAcquiredPassiveBenefits(passiveBenefits)}`;
+      return;
+    }
+
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const monthStart = new Date(benefitCalendarMonth.getFullYear(), benefitCalendarMonth.getMonth(), 1);
+    const monthEnd = new Date(benefitCalendarMonth.getFullYear(), benefitCalendarMonth.getMonth() + 1, 0);
+    monthEnd.setHours(23, 59, 59, 999);
+    const firstGridDay = new Date(monthStart);
+    firstGridDay.setDate(firstGridDay.getDate() - firstGridDay.getDay());
+
+    const eventsByDay = new Map();
+    items.forEach(item => {
+      if(item.ready){
+        const key = toLocalDateKey(now);
+        if(!eventsByDay.has(key)) eventsByDay.set(key, []);
+        eventsByDay.get(key).push({ ...item, ready: true });
+        return;
+      }
+      if(!item.nextTime) return;
+      let occurrence = new Date(item.nextTime);
+      if(occurrence < monthStart){
+        if(occurrence.getMonth() === monthStart.getMonth() && occurrence.getFullYear() === monthStart.getFullYear()){
+          // handled by the month range below
+        }else{
+          return;
+        }
+      }
+      while(occurrence <= monthEnd){
+        if(occurrence >= monthStart){
+          const key = toLocalDateKey(occurrence);
+          if(!eventsByDay.has(key)) eventsByDay.set(key, []);
+          eventsByDay.get(key).push({ ...item, ready: false });
+        }
+        occurrence = new Date(occurrence);
+        occurrence.setDate(occurrence.getDate() + item.info.freqDays);
+      }
+    });
+
+    const monthLabel = monthStart.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+    const readyCount = items.filter(item => item.ready).length;
+    const daysAhead = new Date(now);
+    daysAhead.setDate(daysAhead.getDate() + 30);
+    let projected30 = 0;
+    items.forEach(item => {
+      if(!item.nextTime) return;
+      if(item.ready){
+        projected30 += item.payout;
+        return;
+      }
+      let occurrence = new Date(item.nextTime);
+      while(occurrence <= daysAhead){
+        if(occurrence >= now) projected30 += item.payout;
+        occurrence = new Date(occurrence);
+        occurrence.setDate(occurrence.getDate() + item.info.freqDays);
+      }
+    });
+    const monthTotal = Array.from(eventsByDay.entries()).reduce((sum, [key, events]) => {
+      const date = parseLocalDateKey(key);
+      if(!date || date < monthStart || date > monthEnd) return sum;
+      return sum + events.reduce((daySum, event) => daySum + (event.payout || 0), 0);
+    }, 0);
+
+    const weekdays = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const calendarCells = [];
+    for(let i = 0; i < 42; i++){
+      const date = new Date(firstGridDay);
+      date.setDate(firstGridDay.getDate() + i);
+      const key = toLocalDateKey(date);
+      const outside = date.getMonth() !== monthStart.getMonth();
+      const today = toLocalDateKey(now) === key;
+      const dayEvents = eventsByDay.get(key) || [];
+      calendarCells.push(`
+        <div class="benefit-calendar-day ${outside ? 'outside' : ''} ${today ? 'today' : ''}">
+          <div class="benefit-calendar-day-number">${date.getDate()}</div>
+          ${dayEvents.slice(0, 3).map(event => `
+            <div class="benefit-calendar-event ${event.ready ? 'ready' : ''} ${event.info.guessed ? 'guessed' : ''}">
+              ${event.stock.acronym || event.stock.name}${event.ready ? ' ready' : ''}
+              <span>${event.payout > 0 ? '$' + fmtMoney(event.payout) : 'Payout unknown'}</span>
+            </div>`).join('')}
+          ${dayEvents.length > 3 ? `<div class="benefit-calendar-event">+${dayEvents.length - 3} more</div>` : ''}
+        </div>`);
+    }
+
+    const upcoming = items.filter(item => item.nextTime || item.missingCollection).slice(0, 12);
+    const upcomingRows = upcoming.map(item => {
+      const dateText = item.ready
+        ? 'Ready now'
+        : item.nextTime
+          ? item.nextTime.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+          : 'Set last collected';
+      const detail = item.payout > 0 ? '$' + fmtMoney(item.payout) : 'Payout unknown';
+      return `
+        <div class="benefit-upcoming-row ${item.ready ? 'ready' : ''}">
+          <div class="benefit-upcoming-name">${item.stock.name} <span class="acr">${item.stock.acronym}</span></div>
+          <div class="benefit-upcoming-date">${dateText} · ${detail}</div>
+          <button type="button" class="ghost small mark-collected-btn" data-id="${item.id}">Mark collected</button>
+        </div>`;
+    }).join('');
+
+    benefitCalendar.innerHTML = `
+      <div class="benefit-calendar-toolbar">
+        <div class="benefit-calendar-title">${monthLabel}</div>
+        <div class="benefit-calendar-actions">
+          <button type="button" class="ghost small" id="benefitCalendarTodayBtn" title="Jump to today">Today</button>
+          <button type="button" class="ghost small" id="benefitCalendarPrevBtn" aria-label="Previous month">‹</button>
+          <button type="button" class="ghost small" id="benefitCalendarNextBtn" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="benefit-calendar-summary">
+        <div class="benefit-calendar-stat"><div class="label">Ready now</div><div class="value">${readyCount}</div></div>
+        <div class="benefit-calendar-stat"><div class="label">Projected / 30 days</div><div class="value">${projected30 > 0 ? '$' + fmtMoney(projected30) : '—'}</div></div>
+        <div class="benefit-calendar-stat"><div class="label">Projected this month</div><div class="value">${monthTotal > 0 ? '$' + fmtMoney(monthTotal) : '—'}</div></div>
+      </div>
+      <div class="benefit-calendar-grid">
+        ${weekdays.map(day => `<div class="benefit-calendar-weekday">${day}</div>`).join('')}
+        ${calendarCells.join('')}
+      </div>
+      <div class="benefit-upcoming">
+        ${upcomingRows || '<div class="empty">No upcoming active benefits.</div>'}
+      </div>
+      ${renderAcquiredPassiveBenefits(passiveBenefits)}
+      <div class="income-note">Dates use “Last collected” and Torn's benefit frequency. Mark collected after claiming in-game. Payout totals use your entered or guessed amount and scale by active benefit increments. Guessed amounts can be corrected on each stock card.</div>`;
+
+    $('benefitCalendarPrevBtn').addEventListener('click', () => {
+      benefitCalendarMonth = new Date(benefitCalendarMonth.getFullYear(), benefitCalendarMonth.getMonth() - 1, 1);
+      renderBenefitCalendar();
+    });
+    $('benefitCalendarNextBtn').addEventListener('click', () => {
+      benefitCalendarMonth = new Date(benefitCalendarMonth.getFullYear(), benefitCalendarMonth.getMonth() + 1, 1);
+      renderBenefitCalendar();
+    });
+    $('benefitCalendarTodayBtn').addEventListener('click', () => {
+      const today = new Date();
+      benefitCalendarMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      renderBenefitCalendar();
+    });
+    benefitCalendar.querySelectorAll('.mark-collected-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const id = button.dataset.id;
+        const w = watches[id];
+        if(!w) return;
+        w.lastCollected = toLocalDateKey(new Date());
+        w.dividendNotified = false;
+        persistWatches();
+        renderStockList();
+        renderBenefitCalendar();
+      });
+    });
   }
 
   function renderIncomeSummary(){
