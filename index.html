@@ -1018,6 +1018,7 @@
     border-radius:16px;
     scrollbar-width:thin;
   }
+  #appNavMoreBtn{display:none;}
   .app-nav button{
     flex:1 0 auto;
     min-width:100px;
@@ -1160,21 +1161,77 @@
     .benefit-upcoming-row{grid-template-columns:1fr; gap:7px;}
   }
   @media (max-width:600px){
-    .app-nav{
+    .mobile-app-nav{
       position:fixed;
       z-index:900;
       left:8px;
       right:8px;
       bottom:calc(8px + env(safe-area-inset-bottom));
-      margin:0;
-      padding:5px;
+      display:flex;
+      align-items:center;
       gap:2px;
-      overflow:hidden;
+      padding:5px;
       border-radius:14px;
+      border:1px solid var(--edge);
+      background:color-mix(in srgb, var(--panel) 92%, transparent);
       box-shadow:0 10px 28px rgba(0,0,0,0.38);
       backdrop-filter:blur(12px);
     }
-    .app-nav button{min-width:0; flex:1 1 0; padding:9px 4px; font-size:11px;}
+    .app-nav{
+      flex:1 1 auto;
+      min-width:0;
+      gap:2px;
+      margin:0;
+      padding:0;
+      overflow:visible;
+      border:0;
+      background:transparent;
+      box-shadow:none;
+    }
+    .app-nav #backupTab,.app-nav #alertsTab{display:none;}
+    .app-nav button{min-width:0; flex:1 1 0; padding:9px 4px; font-size:11px; white-space:nowrap;}
+    #appNavMoreBtn{
+      display:flex;
+      flex:0 0 auto;
+      align-items:center;
+      justify-content:center;
+      min-height:42px;
+      padding:9px 8px;
+      border-radius:11px;
+      font-size:12px;
+      font-weight:600;
+      white-space:nowrap;
+    }
+    #appNavMoreBtn[data-current="true"]{
+      color:var(--bone);
+      background:var(--panel-2);
+      border-color:var(--edge);
+      box-shadow:inset 0 -2px var(--gold);
+    }
+    .app-nav-more-menu{
+      position:fixed;
+      z-index:901;
+      top:auto;
+      right:8px;
+      bottom:calc(80px + env(safe-area-inset-bottom));
+      left:auto;
+      display:grid;
+      gap:4px;
+      width:min(220px, calc(100vw - 16px));
+      padding:8px;
+    }
+    .app-nav-more-menu[hidden]{display:none;}
+    .app-nav-more-menu button{
+      width:100%;
+      min-height:42px;
+      padding:9px 12px;
+      text-align:left;
+    }
+    .app-nav-more-menu button[aria-current="page"]{
+      color:var(--bone);
+      background:var(--panel-2);
+      border-color:var(--edge);
+    }
     .wrap{padding-bottom:84px;}
     .portfolio-health{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
   }
@@ -1201,7 +1258,9 @@
   .spark-tooltip{font-size:13px;}
   .spark-latest{font-size:13px;}
   header.title-block p{font-size:16px;}
-  .app-nav button{font-size:14px;}
+  @media (min-width:601px){
+    .app-nav button{font-size:14px;}
+  }
   .top-bar-actions #getStartedBtn{font-size:13px;}
   .spark-actions{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:5px;}
   .spark-latest{font-family:var(--mono); font-size:12px; color:var(--bone-dim);}
@@ -1560,6 +1619,10 @@
     .brand-mark{width:24px; height:24px;}
     .top-bar-actions{gap:3px;}
   }
+  @media (max-width:360px){
+    .app-nav button{padding-right:2px; padding-left:2px; font-size:10px;}
+    #appNavMoreBtn{padding-right:6px; padding-left:6px; font-size:11px;}
+  }
   @media (prefers-reduced-motion: reduce){
     .stock-card,.stock-card::before,.stock-top input[type=checkbox]{transition:none;}
     .stock-card:hover{transform:none;}
@@ -1776,14 +1839,21 @@
     </div>
   </header>
 
-  <nav class="app-nav" role="tablist" aria-label="App sections">
-    <button type="button" role="tab" id="stocksTab" aria-controls="stocksView" aria-selected="true" data-app-view="stocksView">Stocks</button>
-    <button type="button" role="tab" id="portfolioTab" aria-controls="portfolioView" aria-selected="false" data-app-view="portfolioView">Portfolio</button>
-    <button type="button" role="tab" id="benefitsTab" aria-controls="benefitsView" aria-selected="false" data-app-view="benefitsView">Benefits</button>
-    <button type="button" role="tab" id="compareTab" aria-controls="compareView" aria-selected="false" data-app-view="compareView">Compare</button>
-    <button type="button" role="tab" id="backupTab" aria-controls="backupView" aria-selected="false" data-app-view="backupView">Backup</button>
-    <button type="button" role="tab" id="alertsTab" aria-controls="alertsView" aria-selected="false" data-app-view="alertsView">Alerts</button>
-  </nav>
+  <div class="mobile-app-nav">
+    <nav class="app-nav" role="tablist" aria-label="App sections">
+      <button type="button" role="tab" id="stocksTab" aria-controls="stocksView" aria-selected="true" data-app-view="stocksView">Stocks</button>
+      <button type="button" role="tab" id="portfolioTab" aria-controls="portfolioView" aria-selected="false" data-app-view="portfolioView">Portfolio</button>
+      <button type="button" role="tab" id="benefitsTab" aria-controls="benefitsView" aria-selected="false" data-app-view="benefitsView">Benefits</button>
+      <button type="button" role="tab" id="compareTab" aria-controls="compareView" aria-selected="false" data-app-view="compareView">Compare</button>
+      <button type="button" role="tab" id="backupTab" aria-controls="backupView" aria-selected="false" data-app-view="backupView">Backup</button>
+      <button type="button" role="tab" id="alertsTab" aria-controls="alertsView" aria-selected="false" data-app-view="alertsView">Alerts</button>
+    </nav>
+    <button type="button" id="appNavMoreBtn" aria-label="More app sections" aria-haspopup="menu" aria-expanded="false" aria-controls="appNavMoreMenu">...</button>
+  </div>
+  <div class="dropdown-panel app-nav-more-menu" id="appNavMoreMenu" role="menu" aria-label="More app sections" hidden>
+    <button type="button" role="menuitem" tabindex="-1" data-more-view="alertsView">Alerts</button>
+    <button type="button" role="menuitem" tabindex="-1" data-more-view="backupView">Backup</button>
+  </div>
 
   <div class="app-view" id="stocksView" role="tabpanel" aria-labelledby="stocksTab">
   <section>
@@ -4209,7 +4279,7 @@
 
   function closeAllMenus(){
     document.querySelectorAll('.dropdown-panel').forEach(p => { p.hidden = true; });
-    document.querySelectorAll('.icon-only-btn, #getStartedBtn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    document.querySelectorAll('.icon-only-btn, #getStartedBtn, #appNavMoreBtn').forEach(b => b.setAttribute('aria-expanded', 'false'));
   }
   function setupMenu(btnId, panelId){
     const btn = $(btnId);
@@ -4228,35 +4298,90 @@
   setupMenu('keyMenuBtn', 'keyPanel');
   setupMenu('settingsMenuBtn', 'settingsPanel');
   const appTabs = Array.from(document.querySelectorAll('[data-app-view]'));
+  const appNavMoreBtn = $('appNavMoreBtn');
+  const appNavMoreMenu = $('appNavMoreMenu');
+  const appNavMoreItems = Array.from(appNavMoreMenu.querySelectorAll('[data-more-view]'));
+  let currentAppView = appTabs.find(tab => tab.getAttribute('aria-selected') === 'true').dataset.appView;
+  function syncAppNavigation(){
+    const mobile = window.matchMedia('(max-width: 600px)').matches;
+    const secondaryView = currentAppView === 'alertsView' || currentAppView === 'backupView';
+    appTabs.forEach(tab => {
+      const selected = tab.dataset.appView === currentAppView;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.tabIndex = selected && tab.getClientRects().length ? 0 : -1;
+    });
+    const currentMoreSection = mobile && secondaryView;
+    appNavMoreBtn.dataset.current = String(currentMoreSection);
+    appNavMoreBtn.setAttribute('aria-label', currentMoreSection
+      ? `More app sections, current section: ${currentAppView === 'alertsView' ? 'Alerts' : 'Backup'}`
+      : 'More app sections');
+    appNavMoreItems.forEach(item => {
+      if(item.dataset.moreView === currentAppView) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+  }
   function showAppView(viewId){
     const activeView = document.getElementById(viewId);
     if(!activeView) return;
+    currentAppView = viewId;
+    closeAllMenus();
     document.querySelectorAll('.app-view').forEach(view => {
       view.hidden = view !== activeView;
     });
-    appTabs.forEach(tab => {
-      const selected = tab.dataset.appView === viewId;
-      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-      tab.tabIndex = selected ? 0 : -1;
-    });
+    syncAppNavigation();
     if(viewId === 'benefitsView') renderBenefitCalendar();
     if(!tourPanel.hidden) positionTourPanel();
   }
-  appTabs.forEach((tab, index) => {
-    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+  syncAppNavigation();
+  appTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       if(!tourPanel.hidden) closeTour();
       showAppView(tab.dataset.appView);
     });
     tab.addEventListener('keydown', event => {
       if(event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const visibleTabs = appTabs.filter(visibleTab => visibleTab.getClientRects().length > 0);
+      const index = visibleTabs.indexOf(tab);
+      if(index < 0) return;
       event.preventDefault();
       const direction = event.key === 'ArrowRight' ? 1 : -1;
-      const next = appTabs[(index + direction + appTabs.length) % appTabs.length];
+      const next = visibleTabs[(index + direction + visibleTabs.length) % visibleTabs.length];
       next.focus();
       showAppView(next.dataset.appView);
     });
   });
+  appNavMoreBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    const wasOpen = !appNavMoreMenu.hidden;
+    closeAllMenus();
+    if(wasOpen) return;
+    appNavMoreMenu.hidden = false;
+    appNavMoreBtn.setAttribute('aria-expanded', 'true');
+    appNavMoreItems[0].focus();
+  });
+  appNavMoreMenu.addEventListener('click', event => event.stopPropagation());
+  appNavMoreItems.forEach(item => item.addEventListener('click', () => {
+    if(!tourPanel.hidden) closeTour();
+    showAppView(item.dataset.moreView);
+    appNavMoreBtn.focus();
+  }));
+  appNavMoreMenu.addEventListener('keydown', event => {
+    if(event.key === 'Escape'){
+      event.preventDefault();
+      event.stopPropagation();
+      closeAllMenus();
+      appNavMoreBtn.focus();
+      return;
+    }
+    if(event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    const activeIndex = appNavMoreItems.indexOf(document.activeElement);
+    const nextIndex = event.key === 'Home' ? 0
+      : event.key === 'End' ? appNavMoreItems.length - 1
+      : (activeIndex + (event.key === 'ArrowDown' ? 1 : -1) + appNavMoreItems.length) % appNavMoreItems.length;
+    appNavMoreItems[nextIndex].focus();
+  });
+  window.addEventListener('resize', syncAppNavigation);
 
   let touchStartX = 0;
   let touchStartY = 0;
@@ -4271,11 +4396,12 @@
     const deltaY = event.changedTouches[0].clientY - touchStartY;
     if(Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
     if(event.target.closest('input, select, textarea, button, a, table')) return;
-    const activeIndex = appTabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
-    if(activeIndex < 0) return;
-    const nextIndex = Math.max(0, Math.min(appTabs.length - 1, activeIndex + (deltaX < 0 ? 1 : -1)));
+    const visibleTabs = appTabs.filter(tab => tab.getClientRects().length > 0);
+    let activeIndex = visibleTabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    if(activeIndex < 0) activeIndex = visibleTabs.length - 1;
+    const nextIndex = Math.max(0, Math.min(visibleTabs.length - 1, activeIndex + (deltaX < 0 ? 1 : -1)));
     if(nextIndex !== activeIndex){
-      showAppView(appTabs[nextIndex].dataset.appView);
+      showAppView(visibleTabs[nextIndex].dataset.appView);
     }
   }, { passive: true });
 
